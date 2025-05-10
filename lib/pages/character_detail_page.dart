@@ -23,7 +23,7 @@ class _CharacterDetailPageState extends State<CharacterDetailPage> {
     final repository = context.read<CharactersRepository>();
 
     return Scaffold(
-      key: Key('character-detail-page'),
+      key: Key('characters-detail-page'),
         appBar: AppBar(
           title: Text(widget.characterId, key: Key('character-detail-title'),),
         ),
@@ -57,13 +57,13 @@ class _CharacterDetailPageState extends State<CharacterDetailPage> {
                 style: TextStyle(fontSize: 40),
               ),
               Text(
-                'Born in ${character.birth}',
+                'Born on ${character.birth}',
                 style: TextStyle(fontSize: 40),
-                key: Key('character-detail-died-on'),
               ),
               Text(
-                'Died in ${character.name}',
+                'Died on ${character.death ?? "Chuck Norris' backyard"}',
                 style: TextStyle(fontSize: 40),
+                key: Key('character-detail-died-on'),
               ),
               buildGetQuoteButton(character.id, character.name)
             ],

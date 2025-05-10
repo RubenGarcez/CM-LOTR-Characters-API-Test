@@ -36,7 +36,7 @@ class _CharactersListPageState extends State<CharactersListPage> {
                   : characters[index].gender == 'Female'
                       ? Icon(Icons.woman)
                       : null,
-              title: Text(characters[index].name),
+              title: Text('${characters[index].name} - ${characters[index].race}'),
               onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
