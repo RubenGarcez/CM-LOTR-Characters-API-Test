@@ -5,12 +5,14 @@ class Character {
   final String? death;
   final String? gender;
   final String name;
+  final String? race;
 
   Character(
       {required this.id,
       this.birth,
       this.death,
       this.gender,
+        this.race,
       required this.name});
 
   factory Character.fromMap(Map<String, dynamic> map) {

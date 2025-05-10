@@ -20,7 +20,7 @@ class CharacterQuotesPage extends StatelessWidget {
   Widget buildList() {
     return ListView.builder(
         itemBuilder: (_, index) => ListTile(
-              title: Text('${quotes[index].quote}'),
+              title: Text('${quotes[index].dialog}'),
             ),
         itemCount: quotes.length);
   }
