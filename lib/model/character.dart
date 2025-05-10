@@ -25,4 +25,6 @@ class Character {
       race: map['race']
     );
   }
+  @override
+  String toString() => '$name - $race';
 }

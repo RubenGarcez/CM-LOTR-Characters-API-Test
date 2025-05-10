@@ -1,6 +1,7 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/1gJAUK9r)
 # Exercício Flutter - LOTR Characters
-
+Nome: Ruben Lapa Garcez
+Número: 22007499
 ## Objetivo
 
 O objetivo deste exercício é desenvolver uma aplicação em flutter que lista um conjunto de personagens do LOTR (Lord of the Rings),
