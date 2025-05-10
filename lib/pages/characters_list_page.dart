@@ -51,7 +51,7 @@ class _CharactersListPageState extends State<CharactersListPage> {
   Widget buildGetCharactersButton() {
     final repository = context.read<CharactersRepository>();
     return Center(
-      key: Key('get-characters-btn'),
+      key: Key('get-characters-list-btn'),
       child: ElevatedButton(
           onPressed: () async{
             characters = await repository.getCharacters();
