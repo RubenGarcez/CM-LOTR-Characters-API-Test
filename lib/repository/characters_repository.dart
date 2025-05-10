@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:lotr_characters/http/http_client.dart';
 import 'package:lotr_characters/model/character.dart';
 
+import '../model/quote.dart';
+
 class CharactersRepository {
   final HttpClient _client;
 
@@ -48,5 +50,24 @@ class CharactersRepository {
     }
   }
 
-//Future<List<Quote>> getCharacterQuotes(String id) async {}
+Future<List<Quote>> getCharacterQuotes(String id) async {
+  await Future.delayed(Duration(seconds:2));
+
+  final response = await _client.get(
+      url: "https://the-one-api.dev/v2/character/$id/quote",
+      headers: {'Authorization': 'Bearer NFq8CE9-Rb9DhyicPeaf'}
+  );
+
+  if (response.statusCode == 200) {
+    final responseJSON = jsonDecode(response.body);
+    List quotesJSON = responseJSON['docs'];
+
+    List<Quote> quotes = quotesJSON
+        .map((quoteJSON) => Quote.fromMap(quoteJSON))
+        .toList();
+    return quotes;
+  } else {
+    throw Exception('status code: ${response.statusCode}');
+  }
+}
 }

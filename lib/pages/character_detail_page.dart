@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:lotr_characters/pages/character_quotes_page.dart';
 import 'package:lotr_characters/repository/characters_repository.dart';
 import 'package:provider/provider.dart';
 
 import '../model/character.dart';
+import '../model/quote.dart';
 
 class CharacterDetailPage extends StatefulWidget {
   const CharacterDetailPage({super.key, required this.characterId});
@@ -14,6 +16,7 @@ class CharacterDetailPage extends StatefulWidget {
 }
 
 class _CharacterDetailPageState extends State<CharacterDetailPage> {
+  final String currentId = "";
 
   @override
   Widget build(BuildContext context) {
@@ -62,19 +65,26 @@ class _CharacterDetailPageState extends State<CharacterDetailPage> {
                 'Died in ${character.name}',
                 style: TextStyle(fontSize: 40),
               ),
+              buildGetQuoteButton(character.id, character.name)
             ],
           );
   }
-  Widget buildGetQuoteButton() {
-    //final repository = context.read<CharactersRepository>();
+  Widget buildGetQuoteButton(String id, String charName) {
+    final repository = context.read<CharactersRepository>();
     return Center(
       key: Key('get-character-detail-quote-btn'),
       child: ElevatedButton(
           onPressed: () async{
-            //quote = await repository.getQuote();
-            setState(() { });
+            List<Quote> quotes = await repository.getCharacterQuotes(id);
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                builder: (context) =>
+                CharacterQuotesPage(quotes: quotes, charName: charName,)
+                )
+            );
           },
-          child: Text("Get Characters")),
+          child: Text("Get Character Quotes")),
     );
   }
 }
