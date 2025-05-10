@@ -22,6 +22,7 @@ class Character {
       death: map['death'],
       gender: map['gender'],
       name: map['name'],
+      race: map['race']
     );
   }
 }

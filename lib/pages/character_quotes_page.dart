@@ -6,20 +6,24 @@ class CharacterQuotesPage extends StatelessWidget {
       {super.key, required this.quotes, required this.charName});
 
   final List<Quote> quotes;
-  final String charName ;
+  final String charName;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        key: Key('characters-quotes-page'),
         appBar: AppBar(
-          title: Text(charName),
+          title: Text(charName, key: Key('characters-quotes-title'),),
         ),
-        body: quotes.isEmpty ? Text('No Quotes for You') : buildList());
+        body: quotes.isEmpty ? Text('No quotes for you',
+          key: Key('characters-quotes-empty'),) : buildList());
   }
 
   Widget buildList() {
     return ListView.builder(
-        itemBuilder: (_, index) => ListTile(
+      key: Key('characters-quotes-list'),
+        itemBuilder: (_, index) =>
+            ListTile(
               title: Text('${quotes[index].dialog}'),
             ),
         itemCount: quotes.length);

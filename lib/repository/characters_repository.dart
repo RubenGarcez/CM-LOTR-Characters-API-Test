@@ -31,7 +31,6 @@ class CharactersRepository {
   }
 
   Future<Character> getCharacter(String id) async {
-    await Future.delayed(Duration(seconds:2));
 
     final response = await _client.get(
         url: "https://the-one-api.dev/v2/character/$id",

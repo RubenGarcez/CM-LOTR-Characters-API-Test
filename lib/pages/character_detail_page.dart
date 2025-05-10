@@ -72,7 +72,7 @@ class _CharacterDetailPageState extends State<CharacterDetailPage> {
   Widget buildGetQuoteButton(String id, String charName) {
     final repository = context.read<CharactersRepository>();
     return Center(
-      key: Key('get-character-detail-quote-btn'),
+      key: Key('get-character-detail-quotes-btn'),
       child: ElevatedButton(
           onPressed: () async{
             List<Quote> quotes = await repository.getCharacterQuotes(id);
